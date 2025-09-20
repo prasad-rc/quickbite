@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>My Orders</h2>
+  {% if orders %}
+    <table class="table">
+      <thead><tr><th>#</th><th>Restaurant</th><th>Items</th><th>Status</th><th>Created</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.restaurant.name }}</td>
+            <td>
+              {% for it in o.items %}
+                <div>{{ it.name }} x {{ it.quantity }} (₹{{ '{:.2f}'.format(it.price) }})</div>
+              {% endfor %}
+            </td>
+            <td>{{ o.status }}</td>
+            <td>{{ o.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>
+              {% if o.status == 'Pending' %}
+                <a href="{{ url_for('cancel_order', order_id=o.id) }}" class="btn btn-sm btn-danger">Cancel</a>
+              {% else %}
+                <span class="text-muted">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No orders yet.</p>
+  {% endif %}
+{% endblock %}

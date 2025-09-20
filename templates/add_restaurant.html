@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Add Restaurant</h2>
+  <form method="post">
+    <div class="mb-3"><label>Name</label><input class="form-control" name="name" required></div>
+    <div class="mb-3"><label>Cuisine</label><input class="form-control" name="cuisine"></div>
+    <div class="mb-3"><label>Address</label><input class="form-control" name="address"></div>
+    <button class="btn btn-primary">Add Restaurant</button>
+  </form>
+{% endblock %}

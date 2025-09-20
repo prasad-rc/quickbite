@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Orders for My Restaurants</h2>
+  {% if orders %}
+    <table class="table">
+      <thead><tr><th>#</th><th>Restaurant</th><th>Customer</th><th>Items</th><th>Status</th><th>Change</th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.restaurant.name }}</td>
+            <td>{{ o.user.username }}</td>
+            <td>
+              {% for it in o.items %}
+                <div>{{ it.name }} x {{ it.quantity }}</div>
+              {% endfor %}
+            </td>
+            <td>{{ o.status }}</td>
+            <td>
+              <form method="post" action="{{ url_for('update_order_status', order_id=o.id) }}" class="d-flex">
+                <select name="status" class="form-select form-select-sm me-2">
+                  <option {% if o.status=='Pending' %}selected{% endif %}>Pending</option>
+                  <option {% if o.status=='Confirmed' %}selected{% endif %}>Confirmed</option>
+                  <option {% if o.status=='Out for Delivery' %}selected{% endif %}>Out for Delivery</option>
+                  <option {% if o.status=='Delivered' %}selected{% endif %}>Delivered</option>
+                </select>
+                <button class="btn btn-sm btn-primary">Update</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No orders for your restaurants yet.</p>
+  {% endif %}
+{% endblock %}

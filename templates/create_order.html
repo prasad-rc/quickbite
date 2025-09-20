@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Order from {{ restaurant.name }}</h2>
+  <form method="post">
+    <table class="table">
+      <thead><tr><th>Item</th><th>Price</th><th>Qty</th></tr></thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.name }}</td>
+            <td>₹{{ '{:.2f}'.format(item.price) }}</td>
+            <td>
+              {% if item.available %}
+                <input type="number" name="qty_{{ item.id }}" min="0" value="0" class="form-control" style="width:100px;">
+              {% else %}
+                <span class="text-muted">Unavailable</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <button class="btn btn-success">Place Order</button>
+  </form>
+{% endblock %}
